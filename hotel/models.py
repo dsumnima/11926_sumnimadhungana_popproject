@@ -37,7 +37,7 @@ class Room(ABC):
             value = Decimal(str(value))
         except InvalidOperation:
             raise ValidationError("Price must be a number.")
-        if not Decimal("1") <= value <= Decimal("10000"):
+        if not value.is_finite() or not Decimal("1") <= value <= Decimal("10000"):
             raise ValidationError("Price must be between 1 and 10000.")
         self._price = value.quantize(Decimal("0.01"))
 
